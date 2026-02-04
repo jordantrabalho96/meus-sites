@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currículo Inteligente IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="logo">Currículo Inteligente IA</div>
+      <a class="nav-cta" href="#wizard">Vamos criar meu currículo</a>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="badge">IA + Design Profissional</span>
+        <h1>Crie um currículo incrível com IA em poucos minutos.</h1>
+        <p>Responda perguntas simples e receba um currículo profissional pronto para impressionar recrutadores.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#wizard">Vamos criar meu currículo</a>
+          <span class="price">Pagamento único de <strong>R$10,00</strong> para baixar o PDF.</span>
+        </div>
+        <div class="social-proof">
+          <strong>+12.500</strong> currículos criados nas últimas semanas.
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-header">Preview gratuito</div>
+        <div class="card-body">
+          <div class="card-line"></div>
+          <div class="card-line short"></div>
+          <div class="card-line"></div>
+          <div class="card-line"></div>
+          <div class="card-line short"></div>
+        </div>
+        <div class="card-footer">PDF premium liberado após pagamento.</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section how">
+      <h2>Como funciona</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-number">1</span>
+          <h3>Responda perguntas simples</h3>
+          <p>Conte sua experiência, objetivos e habilidades em poucos cliques.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">2</span>
+          <h3>A IA cria seu currículo profissional</h3>
+          <p>Nosso modelo inteligente organiza tudo com linguagem profissional.</p>
+        </div>
+        <div class="step">
+          <span class="step-number">3</span>
+          <h3>Baixe o PDF pronto</h3>
+          <p>Visualize gratuitamente e libere o download com pagamento único.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section templates">
+      <h2>Modelos prontos para recrutadores</h2>
+      <div class="template-grid">
+        <div class="template-card">
+          <div class="template-thumb"></div>
+          <span>Clássico Executivo</span>
+        </div>
+        <div class="template-card">
+          <div class="template-thumb accent"></div>
+          <span>Moderno Criativo</span>
+        </div>
+        <div class="template-card">
+          <div class="template-thumb minimal"></div>
+          <span>Minimalista ATS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section benefits">
+      <div class="benefits-text">
+        <h2>Por que escolher o Currículo Inteligente IA?</h2>
+        <p>Design limpo, linguagem profissional e formato compatível com sistemas ATS.</p>
+      </div>
+      <ul class="benefits-list">
+        <li>Criado com Inteligência Artificial</li>
+        <li>Design profissional</li>
+        <li>Compatível com recrutadores e ATS</li>
+        <li>Pagamento único e acessível</li>
+      </ul>
+    </section>
+
+    <section class="section wizard" id="wizard">
+      <div class="wizard-header">
+        <h2>Vamos criar seu currículo agora</h2>
+        <p>Preencha os campos abaixo e veja o preview instantâneo.</p>
+      </div>
+      <div class="wizard-container">
+        <form class="wizard-form" id="wizardForm">
+          <div class="form-step" data-step="1">
+            <h3>Informações pessoais</h3>
+            <label>
+              Nome completo
+              <input type="text" name="name" placeholder="Ex: Ana Souza" required />
+            </label>
+            <label>
+              Cargo desejado
+              <input type="text" name="role" placeholder="Ex: Analista de Marketing" required />
+            </label>
+            <label>
+              Cidade/Estado
+              <input type="text" name="location" placeholder="Ex: São Paulo, SP" required />
+            </label>
+          </div>
+          <div class="form-step" data-step="2">
+            <h3>Experiência</h3>
+            <label>
+              Última empresa
+              <input type="text" name="company" placeholder="Ex: Agência Horizonte" required />
+            </label>
+            <label>
+              Principais resultados
+              <textarea name="results" rows="4" placeholder="Ex: Aumentei leads em 35% com campanhas digitais." required></textarea>
+            </label>
+          </div>
+          <div class="form-step" data-step="3">
+            <h3>Habilidades</h3>
+            <label>
+              Habilidades principais
+              <input type="text" name="skills" placeholder="Ex: SEO, Google Ads, BI" required />
+            </label>
+            <label>
+              Objetivo profissional
+              <textarea name="objective" rows="4" placeholder="Ex: Atuar em times de performance e crescimento." required></textarea>
+            </label>
+          </div>
+          <div class="wizard-actions">
+            <button type="button" class="btn btn-secondary" id="prevBtn">Voltar</button>
+            <button type="button" class="btn btn-primary" id="nextBtn">Próximo</button>
+          </div>
+        </form>
+        <aside class="wizard-preview">
+          <div class="preview-header">
+            <span class="preview-badge">Preview gratuito</span>
+            <h3 id="previewName">Seu nome aqui</h3>
+            <p id="previewRole">Cargo desejado</p>
+            <span id="previewLocation">Cidade/Estado</span>
+          </div>
+          <div class="preview-section">
+            <h4>Experiência</h4>
+            <p id="previewCompany">Última empresa</p>
+            <p id="previewResults">Resultados principais aparecerão aqui.</p>
+          </div>
+          <div class="preview-section">
+            <h4>Habilidades</h4>
+            <p id="previewSkills">Habilidades principais</p>
+          </div>
+          <div class="preview-section">
+            <h4>Objetivo</h4>
+            <p id="previewObjective">Objetivo profissional</p>
+          </div>
+          <button class="btn btn-primary" type="button">Liberar PDF por R$10,00</button>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Currículo Inteligente IA © 2024. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
