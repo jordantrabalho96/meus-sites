@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV Studio | Gerador de Currículo Profissional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>CV Studio</h1>
+        <p>Crie, edite e baixe um currículo profissional em minutos.</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="ghost-btn" type="button">🌙 Modo escuro</button>
+        <button id="printBtn" class="ghost-btn" type="button">🖨️ Imprimir</button>
+        <button id="downloadBtn" class="primary-btn" type="button">⬇️ Baixar PDF</button>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <section class="form-panel card">
+        <h2>Dados do currículo</h2>
+        <form id="cvForm" novalidate>
+          <div class="field-grid">
+            <label>
+              Nome completo *
+              <input type="text" name="fullName" required placeholder="Ex.: Ana Souza" />
+            </label>
+            <label>
+              Cargo / Objetivo *
+              <input type="text" name="headline" required placeholder="Ex.: Desenvolvedora Front-end" />
+            </label>
+            <label>
+              E-mail *
+              <input type="email" name="email" required placeholder="ana@email.com" />
+            </label>
+            <label>
+              Telefone *
+              <input type="tel" name="phone" required placeholder="(11) 99999-9999" />
+            </label>
+            <label>
+              LinkedIn
+              <input type="url" name="linkedin" placeholder="https://linkedin.com/in/usuario" />
+            </label>
+            <label>
+              Foto (opcional)
+              <input type="file" id="photoUpload" accept="image/*" />
+            </label>
+          </div>
+
+          <label>
+            Resumo profissional *
+            <textarea name="summary" rows="4" required placeholder="Descreva sua experiência e diferenciais..."></textarea>
+          </label>
+          <button type="button" id="improveSummaryBtn" class="ghost-btn">✨ Melhorar resumo</button>
+
+          <div class="repeatable-header">
+            <h3>Experiência profissional</h3>
+            <button type="button" class="ghost-btn" data-add="experience">+ Adicionar</button>
+          </div>
+          <div id="experienceList" class="repeatable-list"></div>
+
+          <div class="repeatable-header">
+            <h3>Formação acadêmica</h3>
+            <button type="button" class="ghost-btn" data-add="education">+ Adicionar</button>
+          </div>
+          <div id="educationList" class="repeatable-list"></div>
+
+          <label>
+            Habilidades (separadas por vírgula)
+            <input type="text" name="skills" placeholder="JavaScript, React, UX, Figma" />
+          </label>
+
+          <label>
+            Idiomas (separados por vírgula)
+            <input type="text" name="languages" placeholder="Português (nativo), Inglês (avançado)" />
+          </label>
+
+          <div class="repeatable-header">
+            <h3>Projetos (opcional)</h3>
+            <button type="button" class="ghost-btn" data-add="projects">+ Adicionar</button>
+          </div>
+          <div id="projectsList" class="repeatable-list"></div>
+
+          <label>
+            Modelo
+            <select id="templateSelect" name="template">
+              <option value="minimal">Minimalista</option>
+              <option value="modern">Moderno</option>
+              <option value="creative">Criativo</option>
+            </select>
+          </label>
+        </form>
+      </section>
+
+      <section class="preview-panel card">
+        <h2>Preview em tempo real</h2>
+        <article id="cvPreview" class="cv-preview template-minimal"></article>
+      </section>
+    </main>
+  </body>
+</html>
